@@ -1,0 +1,42 @@
+openai>=1.0.0
+edge-tts>=6.0.0
+fastapi>=0.100.0
+uvicorn>=0.20.0
+pydantic>=2.0.0
+cryptography>=42.0.0
+python-multipart>=0.0.18
+soundfile>=0.12.0
+numpy>=1.20.0
+# MDX vocal separation engine (STFT/iSTFT). Install the CPU or CUDA build
+# appropriate for the machine; the separation endpoint cannot run without it.
+torch>=2.5.1,<2.6
+# PP-OCRv6 engine cho Ezmax OCR Pro/Lite (v6 small đóng gói sẵn trong wheel;
+# medium/tiny tự tải về <site-packages>/rapidocr/models lần đầu dùng)
+rapidocr>=3.9.1,<4
+# KHÔNG khai báo `omnivoice` ở đây. Nó là package NỘI BỘ nằm ở ./omnivoice trong repo và được
+# packaging/release.py stage vào cùng thư mục app/ với backend/, nên `import omnivoice`
+# (lazy, trong services/tts/omnivoice_engine.py) luôn resolve từ app dir — pip không tham gia.
+# Để tên trần trong file requirements nghĩa là `pip install -r` sẽ đi lấy MỘT package tên
+# "omnivoice" trên PyPI: người khác sở hữu cái tên đó, tức là chạy code của họ.
+
+# ── Local TTS — OPTIONAL engines (backend/services/tts/local) ──────────────────
+# All imported lazily + guarded (is_available()); the app runs without them, they
+# just light up their features when installed. NOT in requirements-ci.txt (no torch
+# on the CI runner). Uncomment / install on a machine that will actually synthesize.
+#
+#   faster-whisper>=1.0.0   # M4 verify loop (ASR check-back vs swallowed/halluc words)
+#   vieneu                  # VieNeu-TTS: Vietnamese presets + styles + emotion cues
+#   pyannote.audio==3.3.2   # Phân biệt người nói (speaker diarization) — installer cài
+#                           # runtime kèm pin-set: pyannote.core>=5,<6 pyannote.database>=5,<6
+#                           # pyannote.metrics>=3.2,<4 pyannote.pipeline>=3,<4 speechbrain>=1.0,<1.1
+#                           # (xem engine_manager.ENGINES["diarize"] + scripts/spike_diarize.py)
+
+
+# Downloader tab engine (kept fresh by backend/services/downloader.py auto-updater)
+yt-dlp>=2026.7.4
+# Douyin fallback engine (backend/services/douyin/): httpx = sync HTTP client for
+# the resolver. The a_bogus request signature needs SM3 — now vendored in pure
+# Python (services/douyin/_sm3.py) so a_bogus always works; gmssl, when present,
+# is only used as an interchangeable fast path. gmssl is therefore OPTIONAL.
+httpx>=0.25
+gmssl>=3.2.2  # optional fast-path for SM3; vendored _sm3.py is the fallback

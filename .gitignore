@@ -1,8 +1,6 @@
-# Compiled Python
+# Python cache
 __pycache__/
 *.py[cod]
-*.pyd
-*.pyo
 *.egg-info/
 
 # Node
@@ -19,31 +17,17 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 
-# Large binaries (tools, voice models, native libs, runtime seed)
-app/tools/
-app/seed/
-seed/
-*.exe
-*.dll
-*.so
-*.dylib
-
-# Compiled/bundled frontend (Vite build output)
-app/frontend/assets/
-
-# Backend compiled modules (.pyd)
-app/backend/
-
-# Build output
+# Build output (dist is generated from app/)
 dist/
 build/
 *.spec
+
+# Tauri build target
 app/desktop/src-tauri/target/
 app/desktop/src-tauri/Cargo.lock
 
-# App manifest (auto-generated)
-app/app-manifest.json
-app/app-manifest.sig
+# Runtime seed zip (too large — download separately)
+seed/runtime-base-1.4.0.zip
 
 # Logs
 *.log

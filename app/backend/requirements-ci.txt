@@ -1,0 +1,15 @@
+# Minimal dependency set for running `pytest backend/tests` on a plain CI runner —
+# NO torch/omnivoice/transformers (they load lazily on the TTS path since refactor-v2
+# P5 lazy-torch; see services/tts/omnivoice_engine.py).
+#
+# Derived empirically: fresh venv + exactly this set → 34/34 tests pass.
+# If a test starts failing on import, a new eager dependency leaked into the
+# `import backend.app` chain — prefer making it lazy over adding it here.
+fastapi
+httpx                    # fastapi.testclient
+pytest
+numpy                    # services/audio.py + ocr_extractor.py (light, unlike torch)
+soundfile                # services/audio.py
+cryptography             # core/license.py (Ed25519 gate)
+python-multipart         # fastapi UploadFile forms
+opencv-python-headless   # ocr_extractor.py top-level `import cv2` (tests import it directly)
